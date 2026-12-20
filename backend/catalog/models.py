@@ -1,6 +1,6 @@
 from django.db import models
 from decimal import Decimal
-from django.core.validators import MinLengthValidator
+from django.core.validators import MinValueValidator
 
 class Category(models.Model):
     category_id = models.AutoField(primary_key=True)
@@ -47,7 +47,7 @@ class Size(models.Model):
         max_digits=3,
         decimal_places=1,
         unique=True,
-        validators=[MinLengthValidator(Decimal("0.1"))],
+        validators=[MinValueValidator(Decimal("0.1"))],
     )
 
     class Meta:
@@ -91,7 +91,7 @@ class Product(models.Model):
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
-        validators=[MinLengthValidator(Decimal("0.01"))],
+        validators=[MinValueValidator(Decimal("0.01"))],
     )
 
     image_file = models.CharField(
